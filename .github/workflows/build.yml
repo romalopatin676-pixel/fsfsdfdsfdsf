@@ -32,12 +32,12 @@ jobs:
         run: gradle --no-daemon clean build
       - name: Verify JAR exists and is not empty
         run: |
-          test -s build/libs/MoreArmorTrims-Paper-26.2-1.0.5-paper-26.2.jar
+          test -s build/libs/MoreArmorTrims-Paper-26.2-1.0.6-paper-26.2.jar
           ls -lh build/libs/*.jar
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v5
         with:
-          name: MoreArmorTrims-Paper-26.2-1.0.5
+          name: MoreArmorTrims-Paper-26.2-1.0.6
           path: build/libs/*.jar
           if-no-files-found: error
           retention-days: 30
