@@ -1,0 +1,6 @@
+name: MoreArmorTrimsPaper
+version: 1.0.6
+main: net.masik.morearmortrims.paper.MoreArmorTrimsPaper
+api-version: '26.2'
+author: OpenAI
+description: Paper compatibility plugin for More Armor Trims

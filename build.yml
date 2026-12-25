@@ -1,0 +1,43 @@
+name: Build MoreArmorTrims Paper plugin
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - '**/*.java'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - '.github/workflows/build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v5
+      - name: Set up Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+      - name: Compile plugin
+        run: gradle --no-daemon clean build
+      - name: Verify JAR exists and is not empty
+        run: |
+          test -s build/libs/MoreArmorTrims-Paper-26.2-1.0.5-paper-26.2.jar
+          ls -lh build/libs/*.jar
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v5
+        with:
+          name: MoreArmorTrims-Paper-26.2-1.0.5
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30
